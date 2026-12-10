@@ -1,0 +1,56 @@
+#include <stdlib.h>
+
+int compare(const void *a, const void *b) {
+    return (*(int*)a - *(int*)b);
+}
+
+int** threeSum(int* nums, int numsSize, int* returnSize,
+               int** returnColumnSizes) {
+
+    int capacity = numsSize * numsSize;
+    int **ans = malloc(capacity * sizeof(int*));
+    *returnColumnSizes = malloc(capacity * sizeof(int));
+    *returnSize = 0;
+
+    qsort(nums, numsSize, sizeof(int), compare);
+
+    for (int i = 0; i < numsSize - 2; i++) {
+
+        if (i > 0 && nums[i] == nums[i - 1])
+            continue;
+
+        for (int j = i + 1, k = numsSize - 1; j < k;) {
+
+            int sum = nums[i] + nums[j] + nums[k];
+
+            if (sum == 0) {
+                int *temp = malloc(3 * sizeof(int));
+
+                temp[0] = nums[i];
+                temp[1] = nums[j];
+                temp[2] = nums[k];
+
+                ans[*returnSize] = temp;
+                (*returnColumnSizes)[*returnSize] = 3;
+                (*returnSize)++;
+
+                int leftValue = nums[j];
+                int rightValue = nums[k];
+
+                while (j < k && nums[j] == leftValue)
+                    j++;
+
+                while (j < k && nums[k] == rightValue)
+                    k--;
+            }
+            else if (sum < 0) {
+                j++;
+            }
+            else {
+                k--;
+            }
+        }
+    }
+
+    return ans;
+}
